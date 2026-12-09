@@ -1,0 +1,57 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@lib/cn";
+
+interface Props extends HTMLAttributes<"a"> {
+  href?: string;
+  theme?: "light" | "dark";
+  iconClass?: string;
+  labelClass?: string;
+}
+
+const {
+  href = "/",
+  theme = "light",
+  class: className,
+  iconClass,
+  labelClass,
+  ...rest
+} = Astro.props;
+
+const isDark = theme === "dark";
+---
+
+<a
+  href={href}
+  class={cn("flex flex-none items-center gap-2 no-underline", className)}
+  aria-label="Latch — home"
+  {...rest}
+>
+  <svg
+    class={cn("size-6 h-[26px] flex-none", isDark ? "text-white" : "text-ink-strong", iconClass)}
+    width="24"
+    height="26"
+    viewBox="0 0 24 26"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M6.61832 12.7385L9.70992 20.7455H4.14504L2.12977 15.4909H0L5.9542 0H11.5191L6.61832 12.7385Z"
+      fill="currentColor"
+    ></path>
+    <path
+      d="M17.3817 12.7385L14.2901 4.73143H19.855L21.8702 9.98604H24L18.0458 25.4769H12.4809L17.3817 12.7385Z"
+      fill="currentColor"
+    ></path>
+  </svg>
+  <span
+    class={cn(
+      "font-sans text-brand leading-none font-semibold tracking-tight",
+      isDark ? "text-white" : "text-ink",
+      labelClass,
+    )}
+  >
+    Latch
+  </span>
+</a>

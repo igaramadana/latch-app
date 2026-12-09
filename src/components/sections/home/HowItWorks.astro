@@ -62,36 +62,34 @@ const steps: Step[] = [
       </header>
 
       <ul class="m-0 grid list-none grid-cols-2 gap-6 p-0 max-md:grid-cols-1 max-md:gap-10 lg:grid-cols-3">
-        {
-          steps.map((step) => (
-            <li
-              class="flex flex-col gap-[26px] md:max-lg:last:col-span-2 md:max-lg:last:mx-auto md:max-lg:last:w-[calc(50%-12px)]"
-              data-hiw-card
-            >
-              <div class="flex aspect-[384/391] items-center justify-center overflow-hidden bg-panel">
-                <img
-                  src={step.art.src}
-                  alt=""
-                  aria-hidden="true"
-                  width={step.art.width}
-                  height={step.art.height}
-                  class="h-auto max-h-full max-w-full"
-                  style={`width: ${((step.art.width / 384) * 100).toFixed(2)}%`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="flex flex-col items-start gap-2">
-                <h3 class="m-0 font-sans text-lg font-medium leading-[23.2px] text-ink">
-                  {step.title}
-                </h3>
-                <p class="m-0 max-w-full font-sans text-base leading-6 text-ink-muted lg:max-w-[375px]">
-                  {step.description}
-                </p>
-              </div>
-            </li>
-          ))
-        }
+        {steps.map((step) => (
+          <li
+            class="flex flex-col gap-[26px] md:max-lg:last:col-span-2 md:max-lg:last:mx-auto md:max-lg:last:w-[calc(50%-12px)]"
+            data-hiw-card
+          >
+            <div class="flex aspect-[384/391] items-center justify-center overflow-hidden bg-panel">
+              <img
+                src={step.art.src}
+                alt=""
+                aria-hidden="true"
+                width={step.art.width}
+                height={step.art.height}
+                class="h-auto max-h-full max-w-full"
+                style={`width: ${((step.art.width / 384) * 100).toFixed(2)}%`}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="flex flex-col items-start gap-2">
+              <h3 class="m-0 font-sans text-lg font-medium leading-[23.2px] text-ink">
+                {step.title}
+              </h3>
+              <p class="m-0 max-w-full font-sans text-base leading-6 text-ink-muted lg:max-w-[375px]">
+                {step.description}
+              </p>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </div>

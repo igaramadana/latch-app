@@ -1,9 +1,9 @@
 ---
-import CtaButton from "../../CtaButton.astro";
+import CtaButton from "@components/CtaButton.astro";
 
 const ctas = [
   { label: "Start for free", href: "/signup", variant: "primary" as const },
-  { label: "Book a demo", href: "/contact", variant: "secondary" as const },
+  { label: "Book a demo", href: "/signup?intent=demo", variant: "secondary" as const },
 ];
 
 const announcements = {
@@ -29,30 +29,17 @@ const announcements = {
         fetchpriority="low"
       />
 
-      <div
-        class="absolute inset-x-0 top-0 h-[72px] sm:h-[120px] md:h-[160px] lg:h-[266px] bg-linear-to-b from-hero-bg to-[rgb(241_246_253_/_0)]"
-      >
-      </div>
+      <div class="absolute inset-x-0 top-0 h-[72px] sm:h-[120px] md:h-[160px] lg:h-[266px] bg-linear-to-b from-hero-bg to-[rgb(241_246_253_/_0)]"></div>
     </div>
 
-    <div
-      class="absolute inset-x-0 bottom-0 h-[220px] sm:h-[340px] md:h-[420px] lg:h-[674px] bg-linear-to-b from-[rgb(241_246_253_/_0)] to-hero-bg"
-    >
-    </div>
+    <div class="absolute inset-x-0 bottom-0 h-[220px] sm:h-[340px] md:h-[420px] lg:h-[674px] bg-linear-to-b from-[rgb(241_246_253_/_0)] to-hero-bg"></div>
   </div>
 
-  <div
-    class="relative mx-auto max-w-[1440px] px-6 pt-[calc(var(--spacing-nav)+32px)] pb-4 md:px-10 md:pt-[calc(var(--spacing-nav)+48px)] lg:pt-[calc(var(--spacing-nav)+118px)] lg:pb-0"
-  >
+  <div class="relative mx-auto max-w-[1440px] px-6 pt-[calc(var(--spacing-nav)+32px)] pb-4 md:px-10 md:pt-[calc(var(--spacing-nav)+48px)] lg:pt-[calc(var(--spacing-nav)+118px)] lg:pb-0">
     <div class="mx-auto flex max-w-[840px] flex-col items-center gap-6 text-center md:gap-8">
       <div class="flex flex-col items-center gap-4 md:gap-6">
-        <div
-          class="inline-flex flex-wrap items-center justify-center gap-3"
-          data-hero-badge
-        >
-          <span
-            class="inline-flex h-6 items-center justify-center rounded-sm bg-hero-badge px-2 font-sans text-[12.9px] font-medium uppercase leading-[18.4px] text-hero-badge-ink"
-          >
+        <div class="inline-flex flex-wrap items-center justify-center gap-3" data-hero-badge>
+          <span class="inline-flex h-6 items-center justify-center rounded-sm bg-hero-badge px-2 font-sans text-[12.9px] font-medium uppercase leading-[18.4px] text-hero-badge-ink">
             {announcements.badge}
           </span>
           <span class="font-sans text-sm font-medium leading-[22.5px] text-balance text-black">
@@ -65,7 +52,8 @@ const announcements = {
           class="font-display text-[72px] leading-[1.2] text-balance text-ink max-lg:text-[60px] max-md:text-[48px] max-sm:text-[36px] font-mix-medium"
           data-hero-title
         >
-          Proven Security SaaS<br />
+          Proven Security SaaS
+          <br />
           Data Security
         </h1>
       </div>
@@ -74,25 +62,18 @@ const announcements = {
         class="max-w-[532px] font-sans text-[20px] leading-[1.5] text-pretty text-ink-muted max-sm:text-base"
         data-hero-sub
       >
-        Secure applications, identities, and data with continuous testing and
-        identity-aware protection.
+        Secure applications, identities, and data with continuous testing and identity-aware
+        protection.
       </p>
 
       <ul class="m-0 flex list-none flex-wrap items-center justify-center gap-[11px] p-0 max-sm:w-full max-sm:flex-col">
-        {
-          ctas.map((cta) => (
-            <li class="max-sm:w-full">
-              <CtaButton
-                href={cta.href}
-                variant={cta.variant}
-                class="max-sm:w-full"
-                data-hero-cta
-              >
-                {cta.label}
-              </CtaButton>
-            </li>
-          ))
-        }
+        {ctas.map((cta) => (
+          <li class="max-sm:w-full">
+            <CtaButton href={cta.href} variant={cta.variant} class="max-sm:w-full" data-hero-cta>
+              {cta.label}
+            </CtaButton>
+          </li>
+        ))}
       </ul>
     </div>
   </div>
@@ -107,16 +88,13 @@ const announcements = {
         src="/images/home/hero/isometric-fresh.svg"
         alt="Latch security platform shown as an isometric diagram of connected services"
         width="1329"
-        height="977.5"
+        height="978"
         loading="eager"
         decoding="async"
         fetchpriority="high"
       />
 
-      <div
-        class="pointer-events-none absolute inset-0"
-        data-hero-cards
-      >
+      <div class="pointer-events-none absolute inset-0" data-hero-cards>
         <img
           class="absolute left-[18.6%] top-[7.83%] w-[20.5%]"
           src="/images/home/hero/card-left.svg"
@@ -174,6 +152,5 @@ const announcements = {
   <div
     class="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(64px,13vw,186px)] bg-linear-to-b from-[rgb(241_246_253_/_0)] to-hero-bg"
     aria-hidden="true"
-  >
-  </div>
+  ></div>
 </section>

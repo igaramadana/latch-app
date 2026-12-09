@@ -1,4 +1,6 @@
 ---
+import BrandLogo from "@components/BrandLogo.astro";
+
 // Geometry measured from the 1440×1024 reference (2880×2048 at 2×):
 // card x442..997 (555 wide), y148..877, inputs x474..965, pitch 21.6px
 // dot lattice with 12px dots behind a 3-stop vertical mask.
@@ -26,25 +28,11 @@ const providers = [
   <div class="login-card" data-login-card>
     <div class="login-body">
       <header class="flex flex-col gap-8">
-        <a href="/" class="flex min-h-8 items-center gap-[8.53px] no-underline" aria-label="Latch — home">
-          <svg
-            class="h-[27px] w-[25.6px] flex-none text-ink-strong"
-            width="24"
-            height="26"
-            viewBox="0 0 24 26"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M6.61832 12.7385L9.70992 20.7455H4.14504L2.12977 15.4909H0L5.9542 0H11.5191L6.61832 12.7385Z"
-              fill="currentColor"></path>
-            <path
-              d="M17.3817 12.7385L14.2901 4.73143H19.855L21.8702 9.98604H24L18.0458 25.4769H12.4809L17.3817 12.7385Z"
-              fill="currentColor"></path>
-          </svg>
-          <span class="text-[25.6px] leading-none font-semibold tracking-tight text-ink">Latch</span>
-        </a>
+        <BrandLogo
+          class="min-h-8 gap-[8.53px]"
+          iconClass="h-[27px] w-[25.6px]"
+          labelClass="text-[25.6px]"
+        />
 
         <div class="flex flex-col gap-2">
           <h1
@@ -62,31 +50,29 @@ const providers = [
       <div class="flex flex-col gap-8">
         <div class="flex flex-col gap-[11px]">
           <div class="grid gap-[11px] sm:grid-cols-2">
-            {
-              providers.map((provider, index) => (
-                <button
-                  type="button"
-                  class="login-oauth group"
-                  data-login-oauth
-                  data-login-index={index}
-                >
-                  <img
-                    src={provider.icon}
-                    alt=""
-                    aria-hidden="true"
-                    width={provider.iconWidth}
-                    height={provider.iconHeight}
-                    class="flex-none"
-                    loading="eager"
-                    decoding="async"
-                  />
-                  <span class="font-tight text-sm leading-[21px] text-ink">
-                    {provider.label[0]}
-                    <span class="font-semibold">{provider.label[1]}</span>
-                  </span>
-                </button>
-              ))
-            }
+            {providers.map((provider, index) => (
+              <button
+                type="button"
+                class="login-oauth group"
+                data-login-oauth
+                data-login-index={index}
+              >
+                <img
+                  src={provider.icon}
+                  alt=""
+                  aria-hidden="true"
+                  width={provider.iconWidth}
+                  height={provider.iconHeight}
+                  class="flex-none"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="font-tight text-sm leading-[21px] text-ink">
+                  {provider.label[0]}
+                  <span class="font-semibold">{provider.label[1]}</span>
+                </span>
+              </button>
+            ))}
           </div>
 
           <button type="button" class="login-oauth group" data-login-oauth data-login-index="2">
@@ -108,14 +94,17 @@ const providers = [
 
         <div class="flex items-center gap-3" aria-hidden="true">
           <span class="h-px flex-1 bg-border-badge"></span>
-          <span class="font-tight text-xs leading-[18px] font-medium text-[#677489]">OR</span>
+          <span class="font-tight text-xs leading-[18px] font-medium text-ink-subtle">OR</span>
           <span class="h-px flex-1 bg-border-badge"></span>
         </div>
 
         <form class="flex flex-col gap-6" novalidate data-login-form>
           <div class="flex flex-col gap-4">
             <div class="flex flex-col gap-2">
-              <label for="login-email" class="font-tight text-sm leading-[21px] font-medium text-ink">
+              <label
+                for="login-email"
+                class="font-tight text-sm leading-[21px] font-medium text-ink"
+              >
                 Email Address
               </label>
               <input
@@ -133,10 +122,16 @@ const providers = [
 
             <div class="flex flex-col gap-2">
               <div class="flex items-baseline justify-between gap-4">
-                <label for="login-password" class="font-tight text-sm leading-[21px] font-medium text-ink">
+                <label
+                  for="login-password"
+                  class="font-tight text-sm leading-[21px] font-medium text-ink"
+                >
                   Password
                 </label>
-                <a href="/forgot-password" class="login-link font-tight text-sm leading-[21px] font-medium">
+                <a
+                  href="/login#reset"
+                  class="login-link font-tight text-sm leading-[21px] font-medium"
+                >
                   Forgot Password ?
                 </a>
               </div>
@@ -179,7 +174,9 @@ const providers = [
             </button>
             <p class="m-0 flex flex-wrap items-center justify-center gap-2 text-center font-tight text-sm leading-[21px]">
               <span class="text-ink font-medium">New to latch ?</span>
-              <a href="/signup" class="login-link font-medium">Create an account</a>
+              <a href="/signup" class="login-link font-medium">
+                Create an account
+              </a>
             </p>
           </div>
         </form>
@@ -223,7 +220,11 @@ const providers = [
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: radial-gradient(circle at center, rgb(225 232 251) 0 6px, rgb(225 232 251 / 0) 6.4px);
+    background-image: radial-gradient(
+      circle at center,
+      rgb(225 232 251) 0 6px,
+      rgb(225 232 251 / 0) 6.4px
+    );
     background-size: 21.6px 21.6px;
     mask-image: linear-gradient(
       180deg,

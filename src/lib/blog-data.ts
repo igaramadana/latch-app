@@ -1,11 +1,5 @@
 export type CategoryId =
-  | "featured"
-  | "announcement"
-  | "guide"
-  | "resources"
-  | "tutorials"
-  | "changelog"
-  | "demo";
+  "featured" | "announcement" | "guide" | "resources" | "tutorials" | "changelog" | "demo";
 
 export interface Category {
   id: CategoryId;

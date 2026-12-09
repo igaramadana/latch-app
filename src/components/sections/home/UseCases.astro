@@ -108,9 +108,7 @@ const icons: Record<string, string> = {
 
 <section class="bg-white py-16 lg:py-[112px]" aria-labelledby="use-cases-title" data-use-cases>
   <div class="mx-auto max-w-[1440px] px-6 md:px-10 lg:px-[120px]">
-    <div
-      class="mx-auto grid w-full max-w-[1200px] items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 lg:grid-cols-[minmax(0,530fr)_minmax(0,632fr)] lg:gap-[38px]"
-    >
+    <div class="mx-auto grid w-full max-w-[1200px] items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-8 lg:grid-cols-[minmax(0,530fr)_minmax(0,632fr)] lg:gap-[38px]">
       <div class="flex flex-col gap-6">
         <header class="flex max-w-[428px] flex-col gap-4">
           <p
@@ -140,75 +138,72 @@ const icons: Record<string, string> = {
         </header>
 
         <ul class="m-0 flex list-none flex-col p-0">
-          {
-            teams.map((team, index) => {
-              const isOpen = index === 0;
-              return (
-                <li class="relative border-b border-border-badge" data-use-cases-item>
-                  <h3 class="m-0">
-                    <button
-                      type="button"
-                      id={`use-case-trigger-${team.id}`}
-                      class="group flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left lg:py-7"
-                      aria-expanded={isOpen ? "true" : "false"}
-                      aria-controls={`use-case-panel-${team.id}`}
-                      data-use-cases-trigger
-                      data-uc-photo-src={team.photo.src}
-                      data-uc-photo-alt={team.photo.alt}
-                      data-uc-photo-width={team.photo.width}
-                      data-uc-photo-height={team.photo.height}
-                      data-uc-flow-src={team.flow.src}
-                      data-uc-flow-width={team.flow.width}
-                      data-uc-flow-height={team.flow.height}
-                      data-uc-flow-left={team.flow.placement.left}
-                      data-uc-flow-top={team.flow.placement.top}
-                      data-uc-flow-width-css={team.flow.placement.width}
-                    >
-                      <span class="flex items-center gap-3">
-                        <svg
-                          class="size-6 shrink-0 text-[#5E71FF]"
-                          data-uc-icon
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden="true"
-                          set:html={icons[team.id]}
-                        />
-                        <span class="font-sans text-[20px] font-medium leading-[23.2px] text-ink">
-                          {team.label}
-                        </span>
-                      </span>
-                      <span class="flex items-center gap-1.5" aria-hidden="true">
-                        <span
-                          class="size-2 bg-[#CDD5E0] transition-colors duration-300 group-aria-expanded:bg-ink"
-                          data-use-cases-dot
-                        >
-                        </span>
-                        <span class="font-mono text-sm font-medium uppercase tracking-[0.28px] text-[#97A3B6] transition-colors duration-300 group-aria-expanded:text-ink">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                      </span>
-                    </button>
-                  </h3>
-                  <div
-                    id={`use-case-panel-${team.id}`}
-                    role="region"
-                    aria-labelledby={`use-case-trigger-${team.id}`}
-                    class="overflow-hidden"
-                    data-use-cases-panel
+          {teams.map((team, index) => {
+            const isOpen = index === 0;
+            return (
+              <li class="relative border-b border-border-badge" data-use-cases-item>
+                <h3 class="m-0">
+                  <button
+                    type="button"
+                    id={`use-case-trigger-${team.id}`}
+                    class="group flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left lg:py-7"
+                    aria-expanded={isOpen ? "true" : "false"}
+                    aria-controls={`use-case-panel-${team.id}`}
+                    data-use-cases-trigger
+                    data-uc-photo-src={team.photo.src}
+                    data-uc-photo-alt={team.photo.alt}
+                    data-uc-photo-width={team.photo.width}
+                    data-uc-photo-height={team.photo.height}
+                    data-uc-flow-src={team.flow.src}
+                    data-uc-flow-width={team.flow.width}
+                    data-uc-flow-height={team.flow.height}
+                    data-uc-flow-left={team.flow.placement.left}
+                    data-uc-flow-top={team.flow.placement.top}
+                    data-uc-flow-width-css={team.flow.placement.width}
                   >
-                    <p class="m-0 max-w-[485px] pb-5 font-sans text-base leading-6 text-ink-muted lg:pb-7 lg:text-[18px] lg:leading-[27px]">
-                      {team.description}
-                    </p>
-                  </div>
-                  <span
-                    class="pointer-events-none absolute right-0 bottom-[-1px] left-0 h-[2px] origin-left scale-x-0 bg-linear-to-r from-brand-500 to-brand-400"
-                    aria-hidden="true"
-                    data-use-cases-progress
-                  ></span>
-                </li>
-              );
-            })
-          }
+                    <span class="flex items-center gap-3">
+                      <svg
+                        class="size-6 shrink-0 text-[#5E71FF]"
+                        data-uc-icon
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        aria-hidden="true"
+                        set:html={icons[team.id]}
+                      />
+                      <span class="font-sans text-[20px] font-medium leading-[23.2px] text-ink">
+                        {team.label}
+                      </span>
+                    </span>
+                    <span class="flex items-center gap-1.5" aria-hidden="true">
+                      <span
+                        class="size-2 bg-[#CDD5E0] transition-colors duration-300 group-aria-expanded:bg-ink"
+                        data-use-cases-dot
+                      ></span>
+                      <span class="font-mono text-sm font-medium uppercase tracking-[0.28px] text-[#97A3B6] transition-colors duration-300 group-aria-expanded:text-ink">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </span>
+                  </button>
+                </h3>
+                <div
+                  id={`use-case-panel-${team.id}`}
+                  role="region"
+                  aria-labelledby={`use-case-trigger-${team.id}`}
+                  class="overflow-hidden"
+                  data-use-cases-panel
+                >
+                  <p class="m-0 max-w-[485px] pb-5 font-sans text-base leading-6 text-ink-muted lg:pb-7 lg:text-[18px] lg:leading-[27px]">
+                    {team.description}
+                  </p>
+                </div>
+                <span
+                  class="pointer-events-none absolute right-0 bottom-[-1px] left-0 h-[2px] origin-left scale-x-0 bg-linear-to-r from-brand-500 to-brand-400"
+                  aria-hidden="true"
+                  data-use-cases-progress
+                ></span>
+              </li>
+            );
+          })}
         </ul>
       </div>
 

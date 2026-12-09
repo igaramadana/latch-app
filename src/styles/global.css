@@ -5,12 +5,24 @@
   --color-brand-500: #5e76ff;
   --color-brand-600: #4758e8;
   --color-brand-400: #70a9fe;
+  --color-brand-accent: #607aff;
+  --color-brand-solid: #5e71ff;
 
   --color-ink: #111729;
   --color-ink-strong: #0b0c20;
+  --color-ink-dark: #0d0d12;
+  --color-ink-muted: #4a5567;
+  --color-ink-secondary: #666d80;
+  --color-ink-subtle: #677489;
+  --color-slate-muted: #97a3b6;
 
   --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
   --color-border-subtle: rgb(0 0 0 / 0.1);
+  --color-border-badge: #e3e8ef;
+  --color-border-soft: #f1f4f8;
+  --color-border-muted: #cdd5e0;
+  --color-border-brand: #dce5ff;
 
   --container-page: 1440px;
   --spacing-nav: 80px;
@@ -18,16 +30,18 @@
   --shadow-cta: 0 4px 4px #cecfd3, 0 0 0 1px rgb(90 120 255 / 0.2);
 
   --color-hero-bg: #f1f6fd;
-  --color-ink-muted: #4a5567;
   --color-hero-badge: #bef9b6;
   --color-hero-badge-ink: #0c5b39;
-
-  --color-border-badge: #e3e8ef;
   --color-panel: #f1f5fc;
+  --color-footer-bg: #03060f;
+  --color-cta-panel: #09234f;
 
-  --font-display: "Season VF-TRIAL", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    "Season VF-TRIAL", "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   /* Design export for editorial copy; narrower than Inter at the same size. */
-  --font-tight: "Inter Tight", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-tight:
+    "Inter Tight Variable", "Inter Tight", "Inter Variable", "Inter", ui-sans-serif, system-ui,
+    sans-serif;
 
   /* Navbar collapses at 1024px; `lg` starts 1px after so `max-lg:` is inclusive.
      Must stay in rem: v4 sorts breakpoints as strings, so `px` would sort first. */
@@ -37,9 +51,7 @@
 @font-face {
   /* Axes: wght 300-900, SERF 0=Sans/50=Mix/100=Serif, ital 0-11. */
   font-family: "Season VF-TRIAL";
-  src:
-    url("/fonts/SeasonCollectionVF-TRIAL.woff2") format("woff2-variations"),
-    url("/fonts/SeasonCollectionVF-TRIAL.ttf") format("truetype-variations");
+  src: url("/fonts/SeasonCollectionVF-TRIAL.woff2") format("woff2");
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;
@@ -93,8 +105,8 @@
     outline: none;
   }
 
-  /* SplitText creates these line wrappers at runtime. */
-  :where(.hero-line, .ph-line, .sol-line, .pr-line, .uc-line, .impact-line, .features-line, .cta-line, .cp-line, .faq-line, .tst-line, .res-line, .car-line, .login-line, .signup-line) {
+  /* SplitText creates `.split-line` line wrappers at runtime. */
+  :where(.split-line) {
     display: block;
     overflow: hidden;
     /* Padding gives the mask room for descenders; the negative margin cancels
@@ -105,7 +117,7 @@
 
   /* Adjacent wrappers collapse their negative margins, leaving one pair of
      padding uncancelled. A column flex parent stops that collapse. */
-  :where(h1, h2, h3, h4, p):has(> :is(.hero-line, .ph-line, .uc-line, .impact-line, .features-line, .cta-line)) {
+  :where(h1, h2, h3, h4, p):has(> .split-line) {
     display: flex;
     flex-direction: column;
   }

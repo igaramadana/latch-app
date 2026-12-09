@@ -11,16 +11,15 @@ import CtaButton from "../../CtaButton.astro";
   data-car-hero
 >
   <div class="relative mx-auto w-full max-w-[1440px] px-6 md:px-10 lg:px-[82px]">
-    <div
-      class="mx-auto flex w-full max-w-[692px] flex-col items-center gap-8 pt-[calc(var(--spacing-nav)+32px)] text-center md:pt-[calc(var(--spacing-nav)+48px)] lg:gap-10 lg:pt-[calc(var(--spacing-nav)+clamp(52px,5.2vw,74px))]"
-    >
+    <div class="mx-auto flex w-full max-w-[692px] flex-col items-center gap-8 pt-[calc(var(--spacing-nav)+32px)] text-center md:pt-[calc(var(--spacing-nav)+48px)] lg:gap-10 lg:pt-[calc(var(--spacing-nav)+clamp(52px,5.2vw,74px))]">
       <div class="flex flex-col items-center gap-6">
         <h1
           id="careers-hero-title"
           class="m-0 w-full text-balance font-display text-[clamp(38px,5vw,72px)] leading-[1.2] tracking-normal text-ink font-serif-display"
           data-car-title
         >
-          Join Our Mission<br class="max-md:hidden" /> to Make Data Safer
+          Join Our Mission
+          <br class="max-md:hidden" /> to Make Data Safer
         </h1>
         <p
           class="m-0 max-w-[700px] font-sans text-[20px] leading-[30px] text-ink-muted max-sm:text-base max-sm:leading-6"
@@ -31,16 +30,16 @@ import CtaButton from "../../CtaButton.astro";
         </p>
       </div>
 
-      <CtaButton href="#open-roles" size="md" data-car-cta>View Positions</CtaButton>
+      <CtaButton href="#open-roles" size="md" data-car-cta>
+        View Positions
+      </CtaButton>
     </div>
 
     <div class="mt-[clamp(40px,8vw,115px)]" data-car-art>
       {/* The frame is exactly as wide as the artwork, so the dot lattice can
           size itself from the artwork width (cqw) and stay proportional when
           the illustration scales down. */}
-      <div
-        class="relative mx-auto w-full max-w-[420px] [container-type:inline-size] sm:max-w-[520px] lg:max-w-[640px]"
-      >
+      <div class="relative mx-auto w-full max-w-[420px] [container-type:inline-size] sm:max-w-[520px] lg:max-w-[640px]">
         <div
           class="car-pattern pointer-events-none absolute top-[-4.3%] left-1/2 h-[102.5%] w-screen -translate-x-1/2"
           aria-hidden="true"

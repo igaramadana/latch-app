@@ -1,9 +1,9 @@
 ---
-import CtaButton from "../../CtaButton.astro";
+import CtaButton from "@components/CtaButton.astro";
 
 const ctas = [
   { label: "Start for free", href: "/signup", variant: "primary" as const },
-  { label: "Book a demo", href: "/contact", variant: "secondary" as const },
+  { label: "Book a demo", href: "/signup?intent=demo", variant: "secondary" as const },
 ];
 ---
 
@@ -34,25 +34,24 @@ const ctas = [
           class="mt-6 mb-0 font-display text-[clamp(36px,5vw,72px)] leading-[1.2] tracking-normal text-ink font-mix-medium"
           data-sol-title
         >
-          One Platform for<br class="max-md:hidden" />{" "}Every Security Problem
+          One Platform for
+          <br class="max-md:hidden" /> Every Security Problem
         </h1>
 
         <p
           class="mt-6 mb-0 max-w-[728px] font-sans text-[20px] leading-[30px] text-pretty text-ink-muted max-sm:text-base max-sm:leading-6"
           data-sol-copy
         >
-          From cloud infrastructure to compliance audits, Latch adapts continuous
-          testing and identity-aware protection to the exact shape of your risk.
+          From cloud infrastructure to compliance audits, Latch adapts continuous testing and
+          identity-aware protection to the exact shape of your risk.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-[11px]">
-          {
-            ctas.map((cta) => (
-              <CtaButton href={cta.href} variant={cta.variant} size="sm" data-sol-cta>
-                {cta.label}
-              </CtaButton>
-            ))
-          }
+          {ctas.map((cta) => (
+            <CtaButton href={cta.href} variant={cta.variant} size="sm" data-sol-cta>
+              {cta.label}
+            </CtaButton>
+          ))}
         </div>
       </div>
     </div>
@@ -66,14 +65,8 @@ const ctas = [
         aria-hidden="true"
       >
         <div class="sol-pattern absolute inset-0" aria-hidden="true"></div>
-        <div
-          class="absolute inset-x-0 top-0 h-[47.9%] bg-linear-to-b from-hero-bg to-[rgb(241_246_253_/_0)]"
-        >
-        </div>
-        <div
-          class="absolute inset-x-0 bottom-0 h-[47.9%] bg-linear-to-t from-hero-bg to-[rgb(241_246_253_/_0)]"
-        >
-        </div>
+        <div class="absolute inset-x-0 top-0 h-[47.9%] bg-linear-to-b from-hero-bg to-[rgb(241_246_253_/_0)]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-[47.9%] bg-linear-to-t from-hero-bg to-[rgb(241_246_253_/_0)]"></div>
       </div>
 
       <img

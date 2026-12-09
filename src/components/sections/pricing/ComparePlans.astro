@@ -97,11 +97,13 @@ const features: Feature[] = [
         >
           Compare Plans
         </h2>
-        <p class="m-0 max-w-full lg:max-w-[360px] font-sans text-base leading-7 text-ink-muted max-lg:text-base lg:text-[18px] lg:leading-[27px]" data-cp-sub>
+        <p
+          class="m-0 max-w-full lg:max-w-[360px] font-sans text-base leading-7 text-ink-muted max-lg:text-base lg:text-[18px] lg:leading-[27px]"
+          data-cp-sub
+        >
           More details about the plans
         </p>
       </div>
-
     </header>
 
     {/* The table can scroll sideways, so keyboard users need a focus stop. */}
@@ -111,103 +113,100 @@ const features: Feature[] = [
       role="region"
       aria-labelledby="compare-plans-title"
     >
-        <table class="cp-table" data-cp-table>
-          <caption class="sr-only">
-            Plan features side by side across Starter, Professional and Enterprise.
-          </caption>
+      <table class="cp-table" data-cp-table>
+        <caption class="sr-only">
+          Plan features side by side across Starter, Professional and Enterprise.
+        </caption>
 
-          <colgroup>
-            <col class="cp-col-feature" />
-            <col />
-            <col />
-            <col />
-          </colgroup>
+        <colgroup>
+          <col class="cp-col-feature" />
+          <col />
+          <col />
+          <col />
+        </colgroup>
 
-          <thead>
-            <tr class="cp-row cp-row--head" data-cp-row>
-              <th scope="col" class="cp-head cp-head--spacer">
-                <span class="sr-only">Feature</span>
+        <thead>
+          <tr class="cp-row cp-row--head" data-cp-row>
+            <th scope="col" class="cp-head cp-head--spacer">
+              <span class="sr-only">Feature</span>
+            </th>
+            {plans.map((plan) => (
+              <th scope="col" class="cp-head" data-cp-col>
+                <img
+                  class="cp-head__art"
+                  style={`--art-h: ${plan.art.height / 2}px`}
+                  src={plan.art.src}
+                  alt=""
+                  aria-hidden="true"
+                  width={plan.art.width}
+                  height={plan.art.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="cp-head__name">{plan.name}</span>
+                <span class="cp-head__price">{plan.price}</span>
               </th>
-              {
-                plans.map((plan) => (
-                  <th scope="col" class="cp-head" data-cp-col>
+            ))}
+          </tr>
+        </thead>
+
+        <tbody>
+          {features.map((feature) => (
+            <tr class="cp-row" data-cp-row>
+              <th scope="row" class="cp-cell cp-cell--label" data-cp-label>
+                <span class="cp-cell__label">
+                  {feature.label}
+                  <button
+                    type="button"
+                    class="cp-hint"
+                    data-cp-hint
+                    aria-expanded="false"
+                    aria-label={`About ${feature.label}`}
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.25" />
+                      <path
+                        d="M10 9v4.6"
+                        stroke="currentColor"
+                        stroke-width="1.25"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="10" cy="6.6" r="0.95" fill="currentColor" />
+                    </svg>
+                  </button>
+                  <span class="cp-hint-panel" role="note">
+                    {feature.hint}
+                  </span>
+                </span>
+              </th>
+              {feature.cells.map((cell) => (
+                <td class="cp-cell">
+                  {cell.check ? (
                     <img
-                      class="cp-head__art"
-                      style={`--art-h: ${plan.art.height / 2}px`}
-                      src={plan.art.src}
+                      class="cp-tick"
+                      src="/images/pricing/compare_plans/checklist.svg"
                       alt=""
                       aria-hidden="true"
-                      width={plan.art.width}
-                      height={plan.art.height}
+                      width="17"
+                      height="17"
                       loading="lazy"
                       decoding="async"
                     />
-                    <span class="cp-head__name">{plan.name}</span>
-                    <span class="cp-head__price">{plan.price}</span>
-                  </th>
-                ))
-              }
+                  ) : cell.value ? (
+                    <span class="cp-value">{cell.value}</span>
+                  ) : (
+                    <span
+                      class:list={["cp-dash", cell.muted && "cp-dash--muted"]}
+                      aria-label="Not included"
+                      role="img"
+                    ></span>
+                  )}
+                </td>
+              ))}
             </tr>
-          </thead>
-
-          <tbody>
-            {
-              features.map((feature) => (
-                <tr class="cp-row" data-cp-row>
-                  <th scope="row" class="cp-cell cp-cell--label" data-cp-label>
-                    <span class="cp-cell__label">
-                      {feature.label}
-                      <button
-                        type="button"
-                        class="cp-hint"
-                        data-cp-hint
-                        aria-expanded="false"
-                        aria-label={`About ${feature.label}`}
-                      >
-                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                          <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.25" />
-                          <path
-                            d="M10 9v4.6"
-                            stroke="currentColor"
-                            stroke-width="1.25"
-                            stroke-linecap="round"
-                          />
-                          <circle cx="10" cy="6.6" r="0.95" fill="currentColor" />
-                        </svg>
-                      </button>
-                      <span class="cp-hint-panel" role="note">{feature.hint}</span>
-                    </span>
-                  </th>
-                  {feature.cells.map((cell) => (
-                    <td class="cp-cell">
-                      {cell.check ? (
-                        <img
-                          class="cp-tick"
-                          src="/images/pricing/compare_plans/checklist.svg"
-                          alt=""
-                          aria-hidden="true"
-                          width="17"
-                          height="17"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : cell.value ? (
-                        <span class="cp-value">{cell.value}</span>
-                      ) : (
-                        <span
-                          class:list={["cp-dash", cell.muted && "cp-dash--muted"]}
-                          aria-label="Not included"
-                          role="img"
-                        >
-                        </span>
-                      )}
-                    </td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
+          ))}
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -218,10 +217,10 @@ const features: Feature[] = [
     background:
       linear-gradient(to right, #fff 30%, rgb(255 255 255 / 0)) left center / 32px 100% no-repeat,
       linear-gradient(to left, #fff 30%, rgb(255 255 255 / 0)) right center / 32px 100% no-repeat,
-      radial-gradient(farthest-side at 0 50%, rgb(13 13 18 / 0.07), transparent) left center / 12px 100%
-        no-repeat,
-      radial-gradient(farthest-side at 100% 50%, rgb(13 13 18 / 0.07), transparent) right center / 12px 100%
-        no-repeat;
+      radial-gradient(farthest-side at 0 50%, rgb(13 13 18 / 0.07), transparent) left center / 12px
+        100% no-repeat,
+      radial-gradient(farthest-side at 100% 50%, rgb(13 13 18 / 0.07), transparent) right center /
+        12px 100% no-repeat;
     background-attachment: local, local, scroll, scroll;
     overflow-x: auto;
     overflow-y: hidden;
@@ -255,8 +254,6 @@ const features: Feature[] = [
   .cp-table tbody > tr:first-child > * {
     border-top: 1px solid var(--color-border-badge);
   }
-
-
 
   /* Zebra banding matches the reference tint exactly. */
   .cp-table tbody tr:nth-child(even) > * {
@@ -482,8 +479,8 @@ const features: Feature[] = [
       /* Fade the right edge only; the left is pinned by the sticky column. */
       background:
         linear-gradient(to left, #fff 18%, rgb(255 255 255 / 0)) right center / 24px 100% no-repeat,
-        radial-gradient(farthest-side at 100% 50%, rgb(13 13 18 / 0.09), transparent) right center / 10px 100%
-          no-repeat;
+        radial-gradient(farthest-side at 100% 50%, rgb(13 13 18 / 0.09), transparent) right center /
+          10px 100% no-repeat;
       background-attachment: local, scroll;
     }
 
@@ -544,7 +541,6 @@ const features: Feature[] = [
       margin-top: var(--cp-art-band);
     }
   }
-
 </style>
 
 <script>

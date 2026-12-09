@@ -1,4 +1,6 @@
 ---
+import SectionBadge from "@components/SectionBadge.astro";
+
 interface Feature {
   title: string;
   description: string;
@@ -21,8 +23,7 @@ const features: Feature[] = [
   },
   {
     title: "Identity access protection",
-    description:
-      "Control and secure access for users and services across your SaaS environment.",
+    description: "Control and secure access for users and services across your SaaS environment.",
     art: "/images/home/features/identity_access.svg",
     width: 593,
     height: 366,
@@ -48,18 +49,14 @@ const features: Feature[] = [
 ];
 ---
 
-<section class="bg-white pt-16 pb-20 lg:pt-[68px] lg:pb-[88px]" aria-labelledby="features-title" data-features>
+<section
+  class="bg-white pt-16 pb-20 lg:pt-[68px] lg:pb-[88px]"
+  aria-labelledby="features-title"
+  data-features
+>
   <div class="mx-auto max-w-[1440px] px-6 md:px-10">
     <header class="mx-auto flex max-w-[567px] flex-col items-center gap-4 text-center">
-      <p
-        class="inline-flex h-8 w-fit items-center gap-2 border border-border-badge bg-white px-[9px]"
-        data-features-badge
-      >
-        <span class="size-2.5 bg-[#607AFF]" aria-hidden="true"></span>
-        <span class="font-sans text-sm font-medium uppercase tracking-[0.28px] text-ink-muted">
-          Features
-        </span>
-      </p>
+      <SectionBadge data-features-badge>Features</SectionBadge>
       <div class="flex flex-col items-center gap-3">
         <h2
           id="features-title"
@@ -78,45 +75,41 @@ const features: Feature[] = [
       </div>
     </header>
 
-    <div
-      class="mx-auto mt-12 grid max-w-[1185px] grid-cols-1 md:grid-cols-2 lg:mt-16"
-    >
-      {
-        features.map((feature) => (
-          <article
-            class="group relative flex flex-col overflow-hidden bg-white max-md:border max-md:border-[#F1F4F8] md:border-t-2 md:border-l-2 md:border-[#F1F4F8] md:[&:nth-child(even)]:border-r-2 md:[&:nth-child(n+3)]:border-b-2 lg:h-[391px]"
-            data-feature-card
+    <div class="mx-auto mt-12 grid max-w-[1185px] grid-cols-1 md:grid-cols-2 lg:mt-16">
+      {features.map((feature) => (
+        <article
+          class="group relative flex flex-col overflow-hidden bg-white max-md:border max-md:border-border-soft md:border-t-2 md:border-l-2 md:border-border-soft md:[&:nth-child(even)]:border-r-2 md:[&:nth-child(n+3)]:border-b-2 lg:h-[391px]"
+          data-feature-card
+        >
+          <div
+            class="flex w-full items-center justify-center overflow-hidden py-7 max-[639px]:aspect-[327/240] md:py-5 lg:absolute lg:inset-x-0 lg:top-0 lg:py-7"
+            data-feature-art
           >
-            <div
-              class="flex w-full items-center justify-center overflow-hidden py-7 max-[639px]:aspect-[327/240] md:py-5 lg:absolute lg:inset-x-0 lg:top-0 lg:py-7"
-              data-feature-art
-            >
-              <img
-                src={feature.art}
-                alt=""
-                aria-hidden="true"
-                width={feature.width}
-                height={feature.height}
-                class="h-auto w-[130%] max-w-none origin-center transition-transform duration-500 ease-out will-change-transform group-hover:scale-[1.025] motion-reduce:transition-none max-[639px]:translate-y-[var(--art-shift)] min-[640px]:w-full min-[640px]:translate-y-0 lg:origin-top lg:h-[335px] lg:object-contain lg:object-top"
-                style={`--art-shift: ${feature.artShift}%`}
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
+            <img
+              src={feature.art}
+              alt=""
+              aria-hidden="true"
+              width={feature.width}
+              height={feature.height}
+              class="h-auto w-[130%] max-w-none origin-center transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none max-[639px]:translate-y-[var(--art-shift)] min-[640px]:w-full min-[640px]:translate-y-0 lg:origin-top lg:h-[335px] lg:object-contain lg:object-top"
+              style={`--art-shift: ${feature.artShift}%`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
 
-            <div class="relative mt-auto w-full px-6 pb-6 pt-4 md:px-6 lg:px-8 lg:pb-7 lg:pt-0">
-              <div class="flex w-full max-w-[375px] flex-col gap-2 p-2">
-                <h3 class="m-0 font-sans text-[18px] font-medium leading-[20.88px] text-ink">
-                  {feature.title}
-                </h3>
-                <p class="m-0 font-sans text-[16px] leading-[20.8px] text-ink-muted">
-                  {feature.description}
-                </p>
-              </div>
+          <div class="relative mt-auto w-full px-6 pb-6 pt-4 md:px-6 lg:px-8 lg:pb-7 lg:pt-0">
+            <div class="flex w-full max-w-[375px] flex-col gap-2 p-2">
+              <h3 class="m-0 font-sans text-[18px] font-medium leading-[20.88px] text-ink">
+                {feature.title}
+              </h3>
+              <p class="m-0 font-sans text-[16px] leading-[20.8px] text-ink-muted">
+                {feature.description}
+              </p>
             </div>
-          </article>
-        ))
-      }
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>

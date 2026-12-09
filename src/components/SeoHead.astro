@@ -1,0 +1,43 @@
+---
+export interface SeoProps {
+  title: string;
+  description: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  ogType = "website",
+  ogImage = "/images/home/hero/pattern-mirror.webp",
+  noindex = false,
+  jsonLd,
+} = Astro.props as SeoProps;
+
+const site = Astro.site ?? new URL("https://latch-app-chi.vercel.app");
+const canonicalUrl = new URL(Astro.url.pathname, site).toString();
+const resolvedImage = new URL(ogImage, site).toString();
+const jsonLdPayload = jsonLd ? JSON.stringify(jsonLd) : null;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:site_name" content="Latch" />
+<meta property="og:type" content={ogType} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedImage} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedImage} />
+
+{jsonLdPayload && <script is:inline type="application/ld+json" set:html={jsonLdPayload} />}

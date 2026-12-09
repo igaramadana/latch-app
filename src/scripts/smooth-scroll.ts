@@ -1,11 +1,14 @@
 import Lenis from "lenis";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap, ScrollTrigger, reducedMotion } from "./motion/core";
 
-gsap.registerPlugin(ScrollTrigger);
-
-// GSAP's ticker drives Lenis so both share one rAF; reduced motion stays on.
+// GSAP's ticker drives Lenis so both share one rAF. Skip on reduced-motion
+// preferences or bare auth views where smooth scroll inertia adds overhead
+// without benefit.
 export function initSmoothScroll(): () => void {
+  if (reducedMotion() || document.body.dataset.bare === "true") {
+    return () => {};
+  }
+
   const lenis = new Lenis({
     autoRaf: false,
     anchors: true,

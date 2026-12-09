@@ -1,17 +1,39 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Hero from "../components/sections/home/Hero.astro";
-import TrustedBy from "../components/sections/home/TrustedBy.astro";
-import HowItWorks from "../components/sections/home/HowItWorks.astro";
-import WhyItMatters from "../components/sections/home/WhyItMatters.astro";
-import UseCases from "../components/sections/home/UseCases.astro";
-import Features from "../components/sections/home/Features.astro";
-import SecurityImpact from "../components/sections/home/SecurityImpact.astro";
-import CTA from "../components/sections/shared/CTA.astro";
-import Footer from "../components/sections/shared/Footer.astro";
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Hero from "@components/sections/home/Hero.astro";
+import TrustedBy from "@components/sections/home/TrustedBy.astro";
+import HowItWorks from "@components/sections/home/HowItWorks.astro";
+import WhyItMatters from "@components/sections/home/WhyItMatters.astro";
+import UseCases from "@components/sections/home/UseCases.astro";
+import Features from "@components/sections/home/Features.astro";
+import SecurityImpact from "@components/sections/home/SecurityImpact.astro";
+import CTA from "@components/sections/shared/CTA.astro";
+import Footer from "@components/sections/shared/Footer.astro";
+
+const siteUrl = Astro.site?.toString() ?? "https://latch-app-chi.vercel.app/";
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Latch",
+    url: siteUrl,
+    logo: new URL("/favicon.svg", siteUrl).toString(),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Latch",
+    url: siteUrl,
+  },
+];
 ---
 
-<BaseLayout title="Latch — Proven Security SaaS Data Security">
+<BaseLayout
+  title="Latch — Proven Security SaaS Data Security"
+  description="Secure applications, identities, and data with continuous testing and identity-aware protection built for modern SaaS teams."
+  jsonLd={jsonLd}
+>
   <Hero />
   <TrustedBy />
   <WhyItMatters />

@@ -1,9 +1,9 @@
 ---
-import CtaButton from "../../CtaButton.astro";
+import CtaButton from "@components/CtaButton.astro";
 
 const ctas = [
   { label: "Start for free", href: "/signup", variant: "primary" as const },
-  { label: "Book a demo", href: "/contact", variant: "secondary" as const },
+  { label: "Book a demo", href: "/signup?intent=demo", variant: "secondary" as const },
 ];
 ---
 
@@ -18,18 +18,14 @@ const ctas = [
       data-ph-pattern
     >
       <div class="platform-pattern absolute inset-0" aria-hidden="true"></div>
-      <div
-        class="absolute inset-x-0 top-0 h-[100px] bg-linear-to-b lg:h-[150px] from-hero-bg to-[rgb(241_246_253_/_0)]"
-      >
-      </div>
+      <div class="absolute inset-x-0 top-0 h-[100px] bg-linear-to-b lg:h-[150px] from-hero-bg to-[rgb(241_246_253_/_0)]"></div>
     </div>
   </div>
 
   <div
     class="pointer-events-none absolute inset-x-0 bottom-0 h-[100px] bg-linear-to-b lg:h-[150px] from-[rgb(241_246_253_/_0)] to-hero-bg"
     aria-hidden="true"
-  >
-  </div>
+  ></div>
 
   <div class="relative mx-auto w-full max-w-[1440px]">
     <div class="px-6 pt-[calc(var(--spacing-nav)+32px)] md:px-10 md:pt-[calc(var(--spacing-nav)+48px)] lg:px-[120px] lg:pt-[calc(var(--spacing-nav)+80px)]">
@@ -62,18 +58,16 @@ const ctas = [
               class="m-0 font-sans text-[20px] leading-[30px] text-pretty text-ink-muted max-sm:text-base max-sm:leading-6"
               data-ph-copy
             >
-              Latch unifies continuous testing, identity-aware access, and real-time
-              response into a single platform that protects.
+              Latch unifies continuous testing, identity-aware access, and real-time response into a
+              single platform that protects.
             </p>
 
             <div class="mt-6 flex flex-wrap items-center gap-[11px]">
-              {
-                ctas.map((cta) => (
-                  <CtaButton href={cta.href} variant={cta.variant} size="sm" data-ph-cta>
-                    {cta.label}
-                  </CtaButton>
-                ))
-              }
+              {ctas.map((cta) => (
+                <CtaButton href={cta.href} variant={cta.variant} size="sm" data-ph-cta>
+                  {cta.label}
+                </CtaButton>
+              ))}
             </div>
           </div>
         </div>

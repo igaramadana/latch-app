@@ -58,14 +58,15 @@ const stats: Stat[] = [
         </div>
       </header>
 
-      <div
-        class="grid w-full items-stretch gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center lg:grid-cols-[minmax(0,719fr)_minmax(0,565fr)] lg:items-stretch min-[1360px]:grid-cols-[719px_565px] min-[1360px]:justify-center"
-      >
+      <div class="grid w-full items-stretch gap-6 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-center lg:grid-cols-[minmax(0,719fr)_minmax(0,565fr)] lg:items-stretch min-[1360px]:grid-cols-[719px_565px] min-[1360px]:justify-center">
         <div
           class="relative aspect-[719/576] w-full min-w-0 overflow-hidden bg-panel md:self-center"
           data-impact-art
         >
-          <div class="pointer-events-none absolute inset-x-0 top-[26.2%] h-[48.3%]" aria-hidden="true">
+          <div
+            class="pointer-events-none absolute inset-x-0 top-[26.2%] h-[48.3%]"
+            aria-hidden="true"
+          >
             <img
               src="/images/home/security-impact/pattern.webp"
               alt=""
@@ -78,10 +79,7 @@ const stats: Stat[] = [
             />
           </div>
 
-          <div
-            class="absolute top-[15.8%] left-[13.8%] w-[72.3%]"
-            data-impact-composition-wrap
-          >
+          <div class="absolute top-[15.8%] left-[13.8%] w-[72.3%]" data-impact-composition-wrap>
             <img
               src="/images/home/security-impact/vector.webp"
               alt=""
@@ -97,35 +95,33 @@ const stats: Stat[] = [
         </div>
 
         <div class="flex min-w-0 flex-col" data-impact-stats>
-          {
-            stats.map((stat) => (
-              <div
-                class="flex flex-col gap-3 border-b border-border-badge px-6 py-5 lg:gap-4 lg:px-8 lg:py-8"
-                data-impact-stat
-              >
-                <p class="m-0 inline-flex h-8 w-fit items-center rounded border border-[#C6E5F4] bg-[#DBF3FF] px-[9px]">
-                  <span class="font-sans text-[12.6px] leading-[16.1px] font-medium tracking-[0.28px] text-black uppercase">
-                    {stat.tag}
-                  </span>
+          {stats.map((stat) => (
+            <div
+              class="flex flex-col gap-3 border-b border-border-badge px-6 py-5 lg:gap-4 lg:px-8 lg:py-8"
+              data-impact-stat
+            >
+              <p class="m-0 inline-flex h-8 w-fit items-center rounded border border-[#C6E5F4] bg-[#DBF3FF] px-[9px]">
+                <span class="font-sans text-[12.6px] leading-[16.1px] font-medium tracking-[0.28px] text-black uppercase">
+                  {stat.tag}
+                </span>
+              </p>
+              <div class="flex flex-col gap-1">
+                <p
+                  class="m-0 font-display text-[32px] leading-[1.16] text-ink font-mix-medium lg:text-[42px]"
+                  data-impact-value
+                  data-count-to={stat.count.to}
+                  data-count-prefix={stat.count.prefix}
+                  data-count-suffix={stat.count.suffix}
+                  data-count-decimals={stat.count.decimals ?? 0}
+                >
+                  {stat.value}
                 </p>
-                <div class="flex flex-col gap-1">
-                  <p
-                    class="m-0 font-display text-[32px] leading-[1.16] text-ink font-mix-medium lg:text-[42px]"
-                    data-impact-value
-                    data-count-to={stat.count.to}
-                    data-count-prefix={stat.count.prefix}
-                    data-count-suffix={stat.count.suffix}
-                    data-count-decimals={stat.count.decimals ?? 0}
-                  >
-                    {stat.value}
-                  </p>
-                  <p class="m-0 font-sans text-base leading-6 text-ink-muted lg:text-[18px] lg:leading-[27px]">
-                    {stat.description}
-                  </p>
-                </div>
+                <p class="m-0 font-sans text-base leading-6 text-ink-muted lg:text-[18px] lg:leading-[27px]">
+                  {stat.description}
+                </p>
               </div>
-            ))
-          }
+            </div>
+          ))}
         </div>
       </div>
     </div>

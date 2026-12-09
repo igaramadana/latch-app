@@ -21,26 +21,26 @@ Marketing and onboarding web application for **Latch** — a cloud-native contin
 
 ## Page Previews
 
-| Platform (`/platform`) | Solutions (`/solutions`) |
-| :---: | :---: |
+|                Platform (`/platform`)                |                Solutions (`/solutions`)                |
+| :--------------------------------------------------: | :----------------------------------------------------: |
 | ![Platform Page](docs/previews/platform-desktop.png) | ![Solutions Page](docs/previews/solutions-desktop.png) |
 
-| Pricing (`/pricing`) | Resources (`/resources`) |
-| :---: | :---: |
+|                Pricing (`/pricing`)                |                Resources (`/resources`)                |
+| :------------------------------------------------: | :----------------------------------------------------: |
 | ![Pricing Page](docs/previews/pricing-desktop.png) | ![Resources Page](docs/previews/resources-desktop.png) |
 
-| Blog Detail (`/resources/[slug]`) | Careers (`/careers`) |
-| :---: | :---: |
+|             Blog Detail (`/resources/[slug]`)              |                Careers (`/careers`)                |
+| :--------------------------------------------------------: | :------------------------------------------------: |
 | ![Blog Detail Page](docs/previews/blog-detail-desktop.png) | ![Careers Page](docs/previews/careers-desktop.png) |
 
-| Login (`/login`) | Sign Up (`/signup`) |
-| :---: | :---: |
+|                Login (`/login`)                |                Sign Up (`/signup`)                |
+| :--------------------------------------------: | :-----------------------------------------------: |
 | ![Login Page](docs/previews/login-desktop.png) | ![Sign Up Page](docs/previews/signup-desktop.png) |
 
 ### Responsive Previews
 
-| Tablet (`768px`) | Mobile (`375px`) |
-| :---: | :---: |
+|                                  Tablet (`768px`)                                  |                                  Mobile (`375px`)                                  |
+| :--------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------: |
 | <img src="docs/previews/home-tablet.png" alt="Latch Tablet Preview" width="420" /> | <img src="docs/previews/home-mobile.png" alt="Latch Mobile Preview" width="240" /> |
 
 ---
@@ -62,31 +62,31 @@ Marketing and onboarding web application for **Latch** — a cloud-native contin
 
 ## Tech Stack
 
-| Category | Technology |
-| --- | --- |
-| **Framework** | Astro 7.4.0 (Static Site Generation, dynamic `[slug]` routes, `ClientRouter`) |
-| **Language** | TypeScript (`astro/tsconfigs/strict`), HTML5 |
-| **Styling** | Tailwind CSS v4.3.3 (`@tailwindcss/vite`) & CSS custom properties |
-| **Animation & Scroll** | GSAP 3.15.0 (`ScrollTrigger`, `SplitText`, `Flip`) & Lenis 1.3.27 |
-| **Typography** | `Season VF-TRIAL` (local variable font), `Inter`, `Inter Tight` |
-| **Package Manager & Runtime** | `pnpm`, Node.js `>= 22.22.0` |
-| **Hosting** | Vercel Edge CDN |
+| Category                      | Technology                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| **Framework**                 | Astro 7.4.0 (Static Site Generation, dynamic `[slug]` routes, `ClientRouter`) |
+| **Language**                  | TypeScript (`astro/tsconfigs/strict`), HTML5                                  |
+| **Styling**                   | Tailwind CSS v4.3.3 (`@tailwindcss/vite`) & CSS custom properties             |
+| **Animation & Scroll**        | GSAP 3.15.0 (`ScrollTrigger`, `SplitText`, `Flip`) & Lenis 1.3.27             |
+| **Typography**                | `Season VF-TRIAL` (local variable font), `Inter`, `Inter Tight`               |
+| **Package Manager & Runtime** | `pnpm`, Node.js `>= 22.22.0`                                                  |
+| **Hosting**                   | Vercel Edge CDN                                                               |
 
 ---
 
 ## Routes Overview (17 Static Pages)
 
-| Route | Source | Description |
-| --- | --- | --- |
-| `/` | `src/pages/index.astro` | Home landing page (Hero, TrustedBy, WhyItMatters, HowItWorks, Features, UseCases, SecurityImpact) |
-| `/platform` | `src/pages/platform.astro` | Platform architecture, 4 security layers, bento capabilities, benefits, and steps |
-| `/solutions` | `src/pages/solutions.astro` | Security solutions overview, feature chips, and 6 use-case cards |
-| `/pricing` | `src/pages/pricing.astro` | 3 pricing tiers with Monthly/Yearly toggle, Compare Plans matrix, FAQ, and Testimonials |
-| `/resources` | `src/pages/resources.astro` | Searchable 9-article hub with GSAP category tabs, pagination, and FAQ |
-| `/resources/[slug]` | `src/pages/resources/[slug].astro` | 9 statically generated blog detail pages backed by `src/lib/blog-data.ts` |
-| `/careers` | `src/pages/careers.astro` | Mission hero, 6 perks, scroll-linked hiring steps, and open roles by department |
-| `/login` | `src/pages/login.astro` | Standalone bare layout with OAuth buttons (Google, GitHub, SSO) and email/password form |
-| `/signup` | `src/pages/signup.astro` | Standalone bare layout with 2-step registration UI and country dial code selector |
+| Route               | Source                             | Description                                                                                       |
+| ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `/`                 | `src/pages/index.astro`            | Home landing page (Hero, TrustedBy, WhyItMatters, HowItWorks, Features, UseCases, SecurityImpact) |
+| `/platform`         | `src/pages/platform.astro`         | Platform architecture, 4 security layers, bento capabilities, benefits, and steps                 |
+| `/solutions`        | `src/pages/solutions.astro`        | Security solutions overview, feature chips, and 6 use-case cards                                  |
+| `/pricing`          | `src/pages/pricing.astro`          | 3 pricing tiers with Monthly/Yearly toggle, Compare Plans matrix, FAQ, and Testimonials           |
+| `/resources`        | `src/pages/resources.astro`        | Searchable 9-article hub with GSAP category tabs, pagination, and FAQ                             |
+| `/resources/[slug]` | `src/pages/resources/[slug].astro` | 9 statically generated blog detail pages backed by `src/lib/blog-data.ts`                         |
+| `/careers`          | `src/pages/careers.astro`          | Mission hero, 6 perks, scroll-linked hiring steps, and open roles by department                   |
+| `/login`            | `src/pages/login.astro`            | Standalone bare layout with OAuth buttons (Google, GitHub, SSO) and email/password form           |
+| `/signup`           | `src/pages/signup.astro`           | Standalone bare layout with 2-step registration UI and country dial code selector                 |
 
 ---
 
@@ -147,12 +147,12 @@ pnpm dev
 
 ### Available Commands
 
-| Command | Description |
-| --- | --- |
-| `pnpm install` | Install dependencies deterministically from `pnpm-lock.yaml` |
-| `pnpm dev` | Start local Astro development server at `http://localhost:4321` |
-| `pnpm build` | Build all 17 static HTML routes and assets into `./dist/` |
-| `pnpm preview` | Serve the production `./dist/` build locally for verification |
+| Command        | Description                                                     |
+| -------------- | --------------------------------------------------------------- |
+| `pnpm install` | Install dependencies deterministically from `pnpm-lock.yaml`    |
+| `pnpm dev`     | Start local Astro development server at `http://localhost:4321` |
+| `pnpm build`   | Build all 17 static HTML routes and assets into `./dist/`       |
+| `pnpm preview` | Serve the production `./dist/` build locally for verification   |
 
 ---
 

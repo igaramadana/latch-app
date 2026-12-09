@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cn } from "@lib/cn";
+
+interface Props extends HTMLAttributes<"p"> {
+  dotClass?: string;
+}
+
+const { class: className, dotClass, ...rest } = Astro.props;
+---
+
+<p
+  class={cn(
+    "inline-flex h-8 w-fit items-center gap-2 border border-border-badge bg-white px-[9px]",
+    className,
+  )}
+  {...rest}
+>
+  <span class={cn("size-2.5 bg-brand-accent", dotClass)} aria-hidden="true"></span>
+  <span class="font-sans text-sm font-medium uppercase tracking-[0.28px] text-ink-muted">
+    <slot />
+  </span>
+</p>

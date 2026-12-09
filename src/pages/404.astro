@@ -1,0 +1,40 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import CtaButton from "@components/CtaButton.astro";
+import SectionBadge from "@components/SectionBadge.astro";
+import Footer from "@components/sections/shared/Footer.astro";
+---
+
+<BaseLayout
+  title="Page not found — Latch"
+  description="The page you are looking for could not be found."
+  noindex
+>
+  <section
+    class="relative isolate flex min-h-[75dvh] items-center justify-center overflow-hidden bg-hero-bg px-6 pt-[calc(var(--spacing-nav)+48px)] pb-24 md:px-10"
+    aria-labelledby="not-found-title"
+  >
+    <div class="mx-auto flex max-w-[600px] flex-col items-center gap-6 text-center">
+      <SectionBadge>404 Error</SectionBadge>
+      <h1
+        id="not-found-title"
+        class="m-0 font-display text-[clamp(36px,5vw,60px)] leading-[1.15] text-balance text-ink font-mix-medium"
+      >
+        This route isn&rsquo;t protected yet
+      </h1>
+      <p class="m-0 max-w-[460px] font-sans text-lg leading-7 text-pretty text-ink-muted">
+        The page you requested may have moved or does not exist. Head back home or explore the Latch
+        platform.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <CtaButton href="/" variant="primary">
+          Back to Home
+        </CtaButton>
+        <CtaButton href="/platform" variant="secondary">
+          Explore Platform
+        </CtaButton>
+      </div>
+    </div>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>

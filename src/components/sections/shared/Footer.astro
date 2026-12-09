@@ -1,40 +1,70 @@
 ---
-const columns = [
+import BrandLogo from "@components/BrandLogo.astro";
+
+interface FooterLink {
+  label: string;
+  href: string;
+}
+
+interface FooterColumn {
+  heading: string;
+  links: readonly FooterLink[];
+}
+
+const columns: readonly FooterColumn[] = [
   {
-    heading: "About Us",
-    links: ["Careers", "Partners", "Press", "Trust & Security", "Legal"],
+    heading: "Company",
+    links: [
+      { label: "Careers", href: "/careers" },
+      { label: "Partners", href: "/platform" },
+      { label: "Press", href: "/resources" },
+      { label: "Trust & Security", href: "/platform" },
+      { label: "Legal", href: "/pricing" },
+    ],
   },
   {
     heading: "Solutions",
     links: [
-      "Cloud & Infrastructure",
-      "Application Security",
-      "Identity & Access",
-      "API Protection",
-      "Enterprise Security Teams",
-      "Compliance & Audit",
+      { label: "Cloud & Infrastructure", href: "/solutions" },
+      { label: "Application Security", href: "/solutions" },
+      { label: "Identity & Access", href: "/solutions" },
+      { label: "API Protection", href: "/solutions" },
+      { label: "Enterprise Security Teams", href: "/solutions" },
+      { label: "Compliance & Audit", href: "/solutions" },
     ],
   },
   {
-    heading: "About Us",
+    heading: "Resources",
     links: [
-      "Documentation",
-      "Security Reports",
-      "Case Studies",
-      "Blog",
-      "Changelog",
-      "Whitepapers",
+      { label: "Documentation", href: "/resources" },
+      { label: "Security Reports", href: "/resources" },
+      { label: "Case Studies", href: "/resources" },
+      { label: "Blog", href: "/resources" },
+      { label: "Changelog", href: "/resources" },
+      { label: "Whitepapers", href: "/resources" },
     ],
   },
   {
     heading: "Developers",
-    links: ["Quick Start", "API Reference", "Architecture", "SDKs & Tools", "Status Page"],
+    links: [
+      { label: "Quick Start", href: "/platform" },
+      { label: "API Reference", href: "/platform" },
+      { label: "Architecture", href: "/platform" },
+      { label: "SDKs & Tools", href: "/platform" },
+      { label: "Status Page", href: "/platform" },
+    ],
   },
   {
     heading: "Support",
-    links: ["Contact Sales", "Get Help", "FAQ", "Try for Free", "Request Demo"],
+    links: [
+      { label: "Contact Sales", href: "/signup?intent=demo" },
+      { label: "Get Help", href: "/resources" },
+      { label: "FAQ", href: "/pricing#faq" },
+      { label: "Try for Free", href: "/signup" },
+      { label: "Request Demo", href: "/signup?intent=demo" },
+    ],
   },
-] as const;
+];
 
 const socials = [
   {
@@ -65,79 +95,56 @@ const socials = [
 ];
 ---
 
-<footer class="bg-[#03060F] pt-20 pb-5 px-6 md:px-10 min-[1360px]:px-[100px]" data-footer>
+<footer class="bg-footer-bg pt-20 pb-5 px-6 md:px-10 min-[1360px]:px-[100px]" data-footer>
   <div class="mx-auto flex max-w-[1240px] flex-col gap-12 lg:gap-[51px]">
     <div class="flex flex-col gap-12 lg:min-h-[306px] lg:flex-row lg:items-start lg:justify-between">
       <div class="flex flex-col gap-3.5" data-footer-brand>
-        <a href="/" class="flex items-center gap-2 no-underline" aria-label="Latch — home">
-          <svg
-            class="size-[25px] flex-none text-white"
-            width="24"
-            height="26"
-            viewBox="0 0 24 26"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="M6.61832 12.7385L9.70992 20.7455H4.14504L2.12977 15.4909H0L5.9542 0H11.5191L6.61832 12.7385Z"
-              fill="currentColor"></path>
-            <path
-              d="M17.3817 12.7385L14.2901 4.73143H19.855L21.8702 9.98604H24L18.0458 25.4769H12.4809L17.3817 12.7385Z"
-              fill="currentColor"></path>
-          </svg>
-          <span class="font-sans text-brand font-semibold leading-none text-white">Latch</span>
-        </a>
+        <BrandLogo theme="dark" iconClass="size-[25px]" />
 
         <p class="m-0 font-sans text-[11px] leading-4 tracking-[0.15px] text-[#A1A1AA]">
           Copyright © 2026 Latch.
         </p>
 
         <ul class="m-0 mt-2 flex list-none items-center gap-4 p-0">
-          {
-            socials.map((social) => (
-              <li data-footer-social>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  class="inline-flex size-[18px] items-center justify-center text-white/90 no-underline transition-colors duration-150 hover:text-white"
-                >
-                  <svg viewBox="0 0 24 24" class="size-[18px]" fill="currentColor" aria-hidden="true">
-                    <path d={social.path} />
-                  </svg>
-                </a>
-              </li>
-            ))
-          }
+          {socials.map((social) => (
+            <li data-footer-social>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="inline-flex size-[18px] items-center justify-center text-white/90 no-underline transition-colors duration-150 hover:text-white"
+              >
+                <svg viewBox="0 0 24 24" class="size-[18px]" fill="currentColor" aria-hidden="true">
+                  <path d={social.path} />
+                </svg>
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
 
-      <nav aria-label="Footer" class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:flex lg:gap-10 xl:gap-20">
-        {
-          columns.map((column) => (
-            <div class="flex flex-col gap-3" data-footer-col>
-              <p class="m-0 font-sans text-[15px] leading-[22.5px] text-white">{column.heading}</p>
-              <ul class="m-0 flex list-none flex-col gap-3 p-0">
-                {column.links.map((label) => (
-                  <li>
-                    <a
-                      href={label
-                        .toLowerCase()
-                        .replace(/&/g, "")
-                        .replace(/[^a-z0-9]+/g, "-")
-                        .replace(/(^-|-$)/g, "")}
-                      class="font-sans text-sm leading-[22.5px] text-white/70 no-underline transition-colors duration-150 hover:text-white"
-                    >
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+      <nav
+        aria-label="Footer"
+        class="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:flex lg:gap-10 xl:gap-20"
+      >
+        {columns.map((column) => (
+          <div class="flex flex-col gap-3" data-footer-col>
+            <p class="m-0 font-sans text-[15px] leading-[22.5px] text-white">{column.heading}</p>
+            <ul class="m-0 flex list-none flex-col gap-3 p-0">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    class="font-sans text-sm leading-[22.5px] text-white/70 no-underline transition-colors duration-150 hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
     </div>
 

@@ -1,19 +1,24 @@
 ---
 import { ClientRouter } from "astro:transitions";
-import "../styles/global.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter-tight";
+import "@styles/global.css";
 import "lenis/dist/lenis.css";
-import Navbar from "../components/Navbar.astro";
+import Navbar from "@components/Navbar.astro";
+import SeoHead, { type SeoProps } from "@components/SeoHead.astro";
 
-interface Props {
-  title?: string;
-  description?: string;
+interface Props extends Partial<SeoProps> {
   /* Auth screens sit on their own canvas: no navbar, no footer slot. */
   bare?: boolean;
 }
 
 const {
-  title = "Latch — Verified business intelligence",
-  description = "Latch gives you verified business data, credit signals and monitoring in one platform.",
+  title = "Latch — Proven Security SaaS Data Security",
+  description = "Secure applications, identities, and data with continuous testing and identity-aware protection on Latch.",
+  ogType = "website",
+  ogImage,
+  noindex = false,
+  jsonLd,
   bare = false,
 } = Astro.props;
 ---
@@ -24,7 +29,6 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -36,7 +40,14 @@ const {
       type="font/woff2"
       crossorigin
     />
-    <title>{title}</title>
+    <SeoHead
+      title={title}
+      description={description}
+      ogType={ogType}
+      ogImage={ogImage}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
     <ClientRouter />
     <script is:inline>
       document.documentElement.classList.add("js");
@@ -46,15 +57,8 @@ const {
       const nav = performance.getEntriesByType?.("navigation")?.[0];
       if (!location.hash && nav?.type === "reload") history.scrollRestoration = "manual";
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500&display=swap"
-    />
   </head>
-  <body>
+  <body data-bare={bare ? "true" : undefined}>
     <div class="page-transition-bar" aria-hidden="true" transition:persist data-page-progress></div>
 
     <a
@@ -66,18 +70,14 @@ const {
 
     {!bare && <Navbar />}
 
-    <main
-      id="main"
-      tabindex="-1"
-      class={bare ? "flex min-h-dvh flex-col" : undefined}
-    >
+    <main id="main" tabindex="-1" class={bare ? "flex min-h-dvh flex-col" : undefined}>
       <slot />
     </main>
 
     <slot name="footer" />
     <script>
-      import { initMotion } from "../scripts/motion";
-      import { initSmoothScroll } from "../scripts/smooth-scroll";
+      import { initMotion } from "@scripts/motion";
+      import { initSmoothScroll } from "@scripts/smooth-scroll";
 
       let cleanups: Array<() => void> = [];
       let started = false;

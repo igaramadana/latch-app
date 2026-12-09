@@ -9,20 +9,17 @@ const pillars: Pillar[] = [
   {
     icon: "/images/solutions/overview/lock-unlocked-01.svg",
     title: "Start from the problem",
-    description:
-      "Pick the risk you are solving: exposed APIs, identity sprawl, misconfigurations.",
+    description: "Pick the risk you are solving: exposed APIs, identity sprawl, misconfigurations.",
   },
   {
     icon: "/images/solutions/overview/Solid.svg",
     title: "Share one source of truth",
-    description:
-      "Findings, identities, and coverage share one graph every team reads the same.",
+    description: "Findings, identities, and coverage share one graph every team reads the same.",
   },
   {
     icon: "/images/solutions/overview/layers-three-02.svg",
     title: "Grow without re-buying",
-    description:
-      "A new team, compliance framework, or product line extends the same platform.",
+    description: "A new team, compliance framework, or product line extends the same platform.",
   },
 ];
 ---
@@ -61,44 +58,41 @@ const pillars: Pillar[] = [
         </div>
       </header>
 
-      <ul
-        class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3"
-      >
-        {
-          pillars.map((pillar) => (
-            <li
-              class="so-card relative isolate flex min-h-[385px] flex-col justify-between gap-10 overflow-hidden bg-hero-bg p-6 sm:p-8 lg:p-10 md:gap-0 md:max-lg:last:col-span-2 md:max-lg:last:mx-auto md:max-lg:last:w-[calc(50%-12px)]"
-              data-so-card
+      <ul class="m-0 grid w-full list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
+        {pillars.map((pillar) => (
+          <li
+            class="so-card relative isolate flex min-h-[385px] flex-col justify-between gap-10 overflow-hidden bg-hero-bg p-6 sm:p-8 lg:p-10 md:gap-0 md:max-lg:last:col-span-2 md:max-lg:last:mx-auto md:max-lg:last:w-[calc(50%-12px)]"
+            data-so-card
+          >
+            <span
+              class="so-dots pointer-events-none absolute inset-0 -z-10"
+              aria-hidden="true"
+            ></span>
+
+            <div
+              class="grid size-16 place-items-center rounded-[20px] bg-[#678FFE] shadow-[inset_-3.2px_-3.2px_3.2px_rgb(255_255_255_/_0.1),inset_3.2px_3.2px_3.2px_rgb(0_93_187_/_0.2)]"
+              data-so-icon
             >
-              <span class="so-dots pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></span>
+              <img
+                src={pillar.icon}
+                alt=""
+                aria-hidden="true"
+                width="30"
+                height="30"
+                class="size-[27px]"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
 
-              <div
-                class="grid size-16 place-items-center rounded-[20px] bg-[#678FFE] shadow-[inset_-3.2px_-3.2px_3.2px_rgb(255_255_255_/_0.1),inset_3.2px_3.2px_3.2px_rgb(0_93_187_/_0.2)]"
-                data-so-icon
-              >
-                <img
-                  src={pillar.icon}
-                  alt=""
-                  aria-hidden="true"
-                  width="30"
-                  height="30"
-                  class="size-[27px]"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-
-              <div class="flex flex-col gap-2" data-so-copy>
-                <h3 class="m-0 font-sans text-[22px] font-medium leading-[30px] text-ink">
-                  {pillar.title}
-                </h3>
-                <p class="m-0 font-sans text-base leading-6 text-ink-muted">
-                  {pillar.description}
-                </p>
-              </div>
-            </li>
-          ))
-        }
+            <div class="flex flex-col gap-2" data-so-copy>
+              <h3 class="m-0 font-sans text-[22px] font-medium leading-[30px] text-ink">
+                {pillar.title}
+              </h3>
+              <p class="m-0 font-sans text-base leading-6 text-ink-muted">{pillar.description}</p>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </div>
@@ -112,7 +106,7 @@ const pillars: Pillar[] = [
   .so-dots {
     background-image: radial-gradient(
       circle at center,
-      rgb(64 105 178 / 0.10) 0 3.3px,
+      rgb(64 105 178 / 0.1) 0 3.3px,
       rgb(64 105 178 / 0) 4.1px
     );
     background-size: 8px 8px;

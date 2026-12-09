@@ -1,6 +1,8 @@
 ---
-import { navLinks } from "../lib/nav-data";
-import CtaButton from "./CtaButton.astro";
+import { navLinks } from "@lib/nav-data";
+import { cn } from "@lib/cn";
+import BrandLogo from "@components/BrandLogo.astro";
+import CtaButton from "@components/CtaButton.astro";
 
 const current = Astro.url.pathname;
 
@@ -18,57 +20,30 @@ const isActive = (href: string) =>
     class="mx-auto flex h-[calc(var(--spacing-nav)-1px)] max-w-page items-center gap-8 px-6 md:px-10 lg:px-[clamp(40px,5.7vw,82px)] max-lg:gap-4"
     aria-label="Main"
   >
-    <a
-      href="/"
-      class="flex flex-none items-center gap-2 no-underline"
-      aria-label="Latch — home"
-      data-nav-item
-    >
-      <svg
-        class="size-6 h-[26px] flex-none text-ink-strong"
-        width="24"
-        height="26"
-        viewBox="0 0 24 26"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M6.61832 12.7385L9.70992 20.7455H4.14504L2.12977 15.4909H0L5.9542 0H11.5191L6.61832 12.7385Z"
-          fill="currentColor"></path>
-        <path
-          d="M17.3817 12.7385L14.2901 4.73143H19.855L21.8702 9.98604H24L18.0458 25.4769H12.4809L17.3817 12.7385Z"
-          fill="currentColor"></path>
-      </svg>
-      <span
-        class="text-brand font-semibold leading-none tracking-tight text-ink"
-      >
-        Latch
-      </span>
-    </a>
+    <BrandLogo data-nav-item />
 
     <ul
       id="nav-menu"
       class="m-0 mx-auto flex list-none items-center gap-8 p-0 max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:mx-0 max-lg:flex-col max-lg:items-stretch max-lg:gap-0 max-lg:border-b max-lg:border-border-subtle max-lg:bg-panel/95 max-lg:backdrop-blur-xl max-lg:px-6 md:max-lg:px-10 max-lg:pt-1 max-lg:pb-5 max-lg:shadow-[0_16px_24px_-12px_rgb(9_35_79_/_0.16)] max-lg:[&:not(.is-open)]:hidden"
       data-menu
     >
-      {
-        navLinks.map((link) => (
-          <li data-menu-item>
-            <a
-              href={link.href}
-              class:list={[
-                "relative inline-block py-2 text-sm font-medium leading-ui text-ink no-underline max-lg:flex max-lg:min-h-11 max-lg:w-full max-lg:items-center max-lg:justify-center max-lg:py-3 max-lg:text-center max-lg:text-menu",
-                isActive(link.href) && "text-brand-600",
-              ]}
-              aria-current={isActive(link.href) ? "page" : undefined}
-              data-nav-link
-            >
-              <span class="inline-block" data-nav-label>{link.label}</span>
-            </a>
-          </li>
-        ))
-      }
+      {navLinks.map((link) => (
+        <li data-menu-item>
+          <a
+            href={link.href}
+            class={cn(
+              "relative inline-block py-2 text-sm font-medium leading-ui text-ink no-underline max-lg:flex max-lg:min-h-11 max-lg:w-full max-lg:items-center max-lg:justify-center max-lg:py-3 max-lg:text-center max-lg:text-menu",
+              isActive(link.href) && "text-brand-600",
+            )}
+            aria-current={isActive(link.href) ? "page" : undefined}
+            data-nav-link
+          >
+            <span class="inline-block" data-nav-label>
+              {link.label}
+            </span>
+          </a>
+        </li>
+      ))}
 
       <li class="hidden max-lg:flex max-lg:justify-center max-lg:pt-3" data-menu-item>
         <CtaButton
@@ -107,13 +82,16 @@ const isActive = (href: string) =>
       >
         <span
           class="absolute top-[calc(50%-7px)] left-0 h-0.5 w-full rounded-full bg-current [transform-origin:50%_50%]"
-          data-bar></span>
+          data-bar
+        ></span>
         <span
           class="absolute top-[calc(50%-1px)] left-0 h-0.5 w-full rounded-full bg-current [transform-origin:50%_50%]"
-          data-bar></span>
+          data-bar
+        ></span>
         <span
           class="absolute top-[calc(50%+5px)] left-0 h-0.5 w-full rounded-full bg-current [transform-origin:50%_50%]"
-          data-bar></span>
+          data-bar
+        ></span>
       </span>
     </button>
   </nav>
@@ -126,11 +104,7 @@ const isActive = (href: string) =>
      Only above the mobile breakpoint: the dropdown keeps plain ink text. */
   @media (width >= 1025px) {
     [data-nav-label] {
-      background-image: linear-gradient(
-        to right,
-        var(--color-brand-600) 50%,
-        var(--color-ink) 50%
-      );
+      background-image: linear-gradient(to right, var(--color-brand-600) 50%, var(--color-ink) 50%);
       background-size: 200% 100%;
       background-position: 100% 0;
       background-clip: text;
@@ -147,7 +121,7 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  import { animateMenuToggle } from "../scripts/motion";
+  import { animateMenuToggle } from "@scripts/motion/shared";
 
   function initNavbar() {
     const toggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
